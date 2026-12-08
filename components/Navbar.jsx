@@ -13,6 +13,7 @@ import {
   Globe,
 } from "lucide-react";
 import MagneticButton from "./MagneticButton";
+import { useLanguage } from "./LanguageProvider";
 
 const WHATSAPP_NUMBER = "919805493778";
 const WHATSAPP_DISPLAY = "+91 98054 93778";
@@ -22,20 +23,76 @@ const BUSINESS_EMAIL = "parveen92jnr@gmail.com";
 const FACEBOOK_URL =
   "https://www.facebook.com/p/Badwal-Tour-Travel-100076809162327/";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/packages", label: "Tour Routes" },
-  { href: "/taxi", label: "Taxi Fleet" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+const navLinksByLang = {
+  en: [
+    { href: "/", label: "Home" },
+    { href: "/packages", label: "Tour Routes" },
+    { href: "/taxi", label: "Taxi Fleet" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
+  ],
+  hi: [
+    { href: "/", label: "होम" },
+    { href: "/packages", label: "टूर रूट्स" },
+    { href: "/taxi", label: "टैक्सी फ्लीट" },
+    { href: "/about", label: "हमारे बारे में" },
+    { href: "/contact", label: "संपर्क" },
+  ],
+};
+
+function LanguagePill() {
+  const { lang, setLang } = useLanguage();
+
+  return (
+    <div
+      role="group"
+      aria-label="Language switcher"
+      className="relative z-30 inline-flex items-center rounded-full bg-slate-900 border border-yellow-400/40 p-0.5 select-none shrink-0"
+    >
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setLang("hi");
+        }}
+        className={`px-2.5 py-1 rounded-full text-xs font-bold tracking-wide transition cursor-pointer ${
+          lang === "hi"
+            ? "bg-yellow-400 text-slate-950 shadow-sm"
+            : "text-slate-300 hover:text-yellow-300"
+        }`}
+      >
+        हिंदी
+      </button>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setLang("en");
+        }}
+        className={`px-2.5 py-1 rounded-full text-xs font-bold tracking-wide transition cursor-pointer ${
+          lang === "en"
+            ? "bg-yellow-400 text-slate-950 shadow-sm"
+            : "text-slate-300 hover:text-yellow-300"
+        }`}
+      >
+        EN
+      </button>
+    </div>
+  );
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { lang } = useLanguage();
+
+  const isHindi = lang === "hi";
+  const navLinks = isHindi ? navLinksByLang.hi : navLinksByLang.en;
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hello Badwal Tour & Travel, I would like to book a taxi or tour package."
+    isHindi
+      ? "नमस्ते Badwal Tour & Travel, मुझे टैक्सी या टूर पैकेज बुक करना है।"
+      : "Hello Badwal Tour & Travel, I would like to book a taxi or tour package."
   )}`;
 
   const isActive = (href) => {
@@ -82,19 +139,23 @@ export default function Navbar() {
               className="inline-flex items-center gap-1 text-slate-300 hover:text-yellow-400 transition"
             >
               <Globe className="w-3.5 h-3.5 text-yellow-400" />
-              <span>Facebook</span>
+              <span>{isHindi ? "फेसबुक" : "Facebook"}</span>
             </a>
             <div className="inline-flex items-center gap-1.5 text-yellow-400 font-medium">
               <MapPin className="w-3.5 h-3.5" />
-              <span>24/7 Taxi Service • Joginder Nagar, HP</span>
+              <span>
+                {isHindi
+                  ? "24/7 टैक्सी सेवा • जोगिंदर नगर, HP"
+                  : "24/7 Taxi Service • Joginder Nagar, HP"}
+              </span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Brand Logo + Name (Dark Slate & Yellow Frame) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+        {/* Brand Logo + Name */}
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
           <div className="h-13 w-13 sm:h-14 sm:w-14 rounded-xl bg-slate-900 p-1.5 shadow-md ring-1 ring-yellow-400/45 group-hover:ring-yellow-400 transition flex items-center justify-center overflow-hidden">
             <img
@@ -108,7 +169,9 @@ export default function Navbar() {
               Badwal Tour & Travel
             </span>
             <span className="block text-[11px] text-yellow-400/80 tracking-wide">
-              Joginder Nagar • Himachal
+              {isHindi
+                ? "जोगिंदर नगर • हिमाचल"
+                : "Joginder Nagar • Himachal"}
             </span>
           </div>
         </Link>
@@ -133,8 +196,10 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Desktop Action Buttons */}
+        {/* Desktop Action Buttons + Segmented Language Toggle */}
         <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <LanguagePill />
+
           <MagneticButton strength={0.22}>
             <a
               href={whatsappUrl}
@@ -143,7 +208,7 @@ export default function Navbar() {
               className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-yellow-400/30 text-yellow-300 px-4 py-2.5 rounded-full text-sm font-semibold transition"
             >
               <MessageCircle className="w-4 h-4 text-yellow-400" />
-              <span>WhatsApp</span>
+              <span>{isHindi ? "व्हाट्सएप" : "WhatsApp"}</span>
             </a>
           </MagneticButton>
 
@@ -153,20 +218,27 @@ export default function Navbar() {
               className="inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-slate-950 px-5 py-2.5 rounded-full text-sm font-semibold transition shadow-md"
             >
               <Phone className="w-4 h-4" />
-              <span>Call {CALL_PHONE_DISPLAY}</span>
+              <span>
+                {isHindi
+                  ? `कॉल ${CALL_PHONE_DISPLAY}`
+                  : `Call ${CALL_PHONE_DISPLAY}`}
+              </span>
             </a>
           </MagneticButton>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          className="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-yellow-400/20 text-slate-200 hover:text-yellow-400 transition cursor-pointer"
-          aria-label="Toggle Menu"
-        >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        {/* Mobile Controls (Language Pill + Menu Toggle) */}
+        <div className="flex md:hidden items-center gap-2">
+          <LanguagePill />
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            className="p-2.5 rounded-xl bg-slate-900 border border-yellow-400/20 text-slate-200 hover:text-yellow-400 transition cursor-pointer"
+            aria-label="Toggle Menu"
+          >
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Dropdown Drawer */}
@@ -199,7 +271,7 @@ export default function Navbar() {
               className="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-yellow-400/25 text-yellow-300 py-3 rounded-xl font-semibold"
             >
               <MessageCircle className="w-4 h-4 text-yellow-400" />
-              <span>WhatsApp</span>
+              <span>{isHindi ? "व्हाट्सएप" : "WhatsApp"}</span>
             </a>
             <a
               href={`tel:${CALL_PHONE}`}
@@ -207,7 +279,7 @@ export default function Navbar() {
               className="flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-slate-950 py-3 rounded-xl font-semibold"
             >
               <Phone className="w-4 h-4" />
-              <span>Call Now</span>
+              <span>{isHindi ? "अभी कॉल करें" : "Call Now"}</span>
             </a>
           </div>
         </div>

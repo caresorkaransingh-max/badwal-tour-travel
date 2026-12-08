@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, MessageCircle, Globe } from "lucide-react";
 import MagneticButton from "./MagneticButton";
 import SpotlightTiltCard from "./SpotlightTiltCard";
+import { useLanguage } from "./LanguageProvider";
 
 const CALL_PHONE = "+917018563868";
 const CALL_PHONE_DISPLAY = "070185 63868";
@@ -13,7 +14,72 @@ const BUSINESS_EMAIL = "parveen92jnr@gmail.com";
 const FACEBOOK_URL =
   "https://www.facebook.com/p/Badwal-Tour-Travel-100076809162327/";
 
+const footerCopy = {
+  en: {
+    tagline: "Joginder Nagar • Himachal",
+    about:
+      "24/7 reliable taxi service and Himachal tour rides based in Joginder Nagar, Himachal Pradesh.",
+    quickLinks: "Quick Links",
+    links: [
+      { href: "/", label: "Home" },
+      { href: "/packages", label: "Tour Routes" },
+      { href: "/taxi", label: "Taxi Fleet" },
+      { href: "/about", label: "About Us" },
+      { href: "/contact", label: "Contact" },
+    ],
+    contactTitle: "Contact Details",
+    callPrefix: "Call:",
+    waPrefix: "WhatsApp:",
+    fbLabel: "Facebook Page",
+    address: "Joginder Nagar, District Mandi, Himachal Pradesh",
+    routesTitle: "Popular Taxi Routes",
+    routes: [
+      "Joginder Nagar ↔ Barot Valley",
+      "Joginder Nagar ↔ Bir Billing",
+      "Joginder Nagar ↔ Manali / Kullu",
+      "Joginder Nagar ↔ Chandigarh / Delhi",
+    ],
+    rights: "Badwal Tour & Travel. All rights reserved.",
+    locShort: "Joginder Nagar, Himachal Pradesh",
+    waFloat: "WhatsApp Us",
+    waMsg: "Hello Badwal Tour & Travel, I would like taxi booking information.",
+  },
+  hi: {
+    tagline: "जोगिंदर नगर • हिमाचल",
+    about:
+      "जोगिंदर नगर, हिमाचल प्रदेश में आधारित 24/7 भरोसेमंद टैक्सी सेवा और हिमाचल टूर राइड्स।",
+    quickLinks: "त्वरित लिंक",
+    links: [
+      { href: "/", label: "होम" },
+      { href: "/packages", label: "टूर रूट्स" },
+      { href: "/taxi", label: "टैक्सी फ्लीट" },
+      { href: "/about", label: "हमारे बारे में" },
+      { href: "/contact", label: "संपर्क" },
+    ],
+    contactTitle: "संपर्क विवरण",
+    callPrefix: "कॉल:",
+    waPrefix: "WhatsApp:",
+    fbLabel: "फेसबुक पेज",
+    address: "जोगिंदर नगर, जिला मंडी, हिमाचल प्रदेश",
+    routesTitle: "लोकप्रिय टैक्सी रूट्स",
+    routes: [
+      "जोगिंदर नगर ↔ बरोट वैली",
+      "जोगिंदर नगर ↔ बीर बिलिंग",
+      "जोगिंदर नगर ↔ मनाली / कुल्लू",
+      "जोगिंदर नगर ↔ चंडीगढ़ / दिल्ली",
+    ],
+    rights: "Badwal Tour & Travel. सर्वाधिकार सुरक्षित।",
+    locShort: "जोगिंदर नगर, हिमाचल प्रदेश",
+    waFloat: "WhatsApp करें",
+    waMsg: "नमस्ते Badwal Tour & Travel, मुझे टैक्सी बुकिंग की जानकारी चाहिए।",
+  },
+};
+
 export default function Footer() {
+  const { lang } = useLanguage();
+  const isHindi = lang === "hi";
+  const t = isHindi ? footerCopy.hi : footerCopy.en;
+
   const [year, setYear] = useState(2026);
 
   useEffect(() => {
@@ -21,7 +87,7 @@ export default function Footer() {
   }, []);
 
   const whatsappFloatingUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hello Badwal Tour & Travel, I would like taxi booking information."
+    t.waMsg
   )}`;
 
   return (
@@ -48,13 +114,12 @@ export default function Footer() {
                       Badwal Tour & Travel
                     </span>
                     <span className="block text-[11px] text-yellow-400/85">
-                      Joginder Nagar • Himachal
+                      {t.tagline}
                     </span>
                   </div>
                 </Link>
                 <p className="text-sm text-slate-400 mt-4 leading-relaxed">
-                  24/7 reliable taxi service and Himachal tour rides based in
-                  Joginder Nagar, Himachal Pradesh.
+                  {t.about}
                 </p>
               </div>
             </div>
@@ -64,46 +129,19 @@ export default function Footer() {
           <SpotlightTiltCard className="h-full">
             <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-yellow-400/35 transition h-full space-y-3 text-sm">
               <h4 className="text-yellow-400 font-semibold uppercase text-xs tracking-wider">
-                Quick Links
+                {t.quickLinks}
               </h4>
               <ul className="space-y-2 text-slate-300">
-                <li>
-                  <Link href="/" className="hover:text-yellow-400 transition">
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/packages"
-                    className="hover:text-yellow-400 transition"
-                  >
-                    Tour Routes
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/taxi"
-                    className="hover:text-yellow-400 transition"
-                  >
-                    Taxi Fleet
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/about"
-                    className="hover:text-yellow-400 transition"
-                  >
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/contact"
-                    className="hover:text-yellow-400 transition"
-                  >
-                    Contact
-                  </Link>
-                </li>
+                {t.links.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="hover:text-yellow-400 transition"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           </SpotlightTiltCard>
@@ -112,14 +150,16 @@ export default function Footer() {
           <SpotlightTiltCard className="h-full">
             <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-yellow-400/35 transition h-full space-y-3 text-sm">
               <h4 className="text-yellow-400 font-semibold uppercase text-xs tracking-wider">
-                Contact Details
+                {t.contactTitle}
               </h4>
               <a
                 href={`tel:${CALL_PHONE}`}
                 className="flex items-center gap-2.5 text-slate-300 hover:text-yellow-400 transition"
               >
                 <Phone className="w-4 h-4 text-yellow-400 shrink-0" />
-                <span>Call: {CALL_PHONE_DISPLAY}</span>
+                <span>
+                  {t.callPrefix} {CALL_PHONE_DISPLAY}
+                </span>
               </a>
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
@@ -128,7 +168,9 @@ export default function Footer() {
                 className="flex items-center gap-2.5 text-slate-300 hover:text-yellow-400 transition"
               >
                 <MessageCircle className="w-4 h-4 text-yellow-400 shrink-0" />
-                <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
+                <span>
+                  {t.waPrefix} {WHATSAPP_DISPLAY}
+                </span>
               </a>
               <a
                 href={`mailto:${BUSINESS_EMAIL}`}
@@ -144,11 +186,11 @@ export default function Footer() {
                 className="flex items-center gap-2.5 text-slate-300 hover:text-yellow-400 transition"
               >
                 <Globe className="w-4 h-4 text-yellow-400 shrink-0" />
-                <span>Facebook Page</span>
+                <span>{t.fbLabel}</span>
               </a>
               <p className="flex items-start gap-2.5 text-slate-400">
                 <MapPin className="w-4 h-4 text-yellow-400 shrink-0 mt-0.5" />
-                <span>Joginder Nagar, District Mandi, Himachal Pradesh</span>
+                <span>{t.address}</span>
               </p>
             </div>
           </SpotlightTiltCard>
@@ -157,21 +199,22 @@ export default function Footer() {
           <SpotlightTiltCard className="h-full">
             <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-yellow-400/35 transition h-full space-y-3 text-sm">
               <h4 className="text-yellow-400 font-semibold uppercase text-xs tracking-wider">
-                Popular Taxi Routes
+                {t.routesTitle}
               </h4>
               <ul className="space-y-2 text-slate-400">
-                <li>Joginder Nagar ↔ Barot Valley</li>
-                <li>Joginder Nagar ↔ Bir Billing</li>
-                <li>Joginder Nagar ↔ Manali / Kullu</li>
-                <li>Joginder Nagar ↔ Chandigarh / Delhi</li>
+                {t.routes.map((route) => (
+                  <li key={route}>{route}</li>
+                ))}
               </ul>
             </div>
           </SpotlightTiltCard>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-          <p>© {year} Badwal Tour & Travel. All rights reserved.</p>
-          <p>Joginder Nagar, Himachal Pradesh</p>
+          <p>
+            © {year} {t.rights}
+          </p>
+          <p>{t.locShort}</p>
         </div>
       </footer>
 
@@ -186,7 +229,7 @@ export default function Footer() {
             className="flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-slate-950 px-4 py-3 rounded-full shadow-2xl font-semibold text-sm transition"
           >
             <MessageCircle className="w-5 h-5" />
-            <span className="hidden sm:inline">WhatsApp Us</span>
+            <span className="hidden sm:inline">{t.waFloat}</span>
           </a>
         </MagneticButton>
       </div>
