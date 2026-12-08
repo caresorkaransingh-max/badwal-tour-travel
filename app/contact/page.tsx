@@ -10,15 +10,19 @@ import {
   Send,
   MessageCircle,
   ArrowRight,
+  Globe,
 } from "lucide-react";
 import MagneticButton from "@/components/MagneticButton";
 import SpotlightTiltCard from "@/components/SpotlightTiltCard";
 import ScrollLitText from "@/components/ScrollLitText";
 
-const WHATSAPP_NUMBER = "917018563868";
-const BUSINESS_PHONE = "+917018563868";
-const BUSINESS_PHONE_DISPLAY = "+91 70185 63868";
+const WHATSAPP_NUMBER = "919805493778";
+const WHATSAPP_DISPLAY = "+91 98054 93778";
+const CALL_PHONE = "+917018563868";
+const CALL_PHONE_DISPLAY = "070185 63868";
 const BUSINESS_EMAIL = "parveen92jnr@gmail.com";
+const FACEBOOK_URL =
+  "https://www.facebook.com/p/Badwal-Tour-Travel-100076809162327/";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -81,11 +85,22 @@ export default function ContactPage() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <MagneticButton>
                 <a
-                  href={`tel:${BUSINESS_PHONE}`}
+                  href={`tel:${CALL_PHONE}`}
                   className="inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-slate-950 px-5 py-3 rounded-xl text-sm font-semibold transition shadow"
                 >
                   <Phone className="w-4 h-4" />
-                  Call {BUSINESS_PHONE_DISPLAY}
+                  Call {CALL_PHONE_DISPLAY}
+                </a>
+              </MagneticButton>
+              <MagneticButton>
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-yellow-400/30 text-yellow-300 px-5 py-3 rounded-xl text-sm font-semibold transition"
+                >
+                  <MessageCircle className="w-4 h-4 text-yellow-400" />
+                  {WHATSAPP_DISPLAY}
                 </a>
               </MagneticButton>
               <MagneticButton>
@@ -124,7 +139,7 @@ export default function ContactPage() {
 
                 <div className="space-y-4 text-sm">
                   <a
-                    href={`tel:${BUSINESS_PHONE}`}
+                    href={`tel:${CALL_PHONE}`}
                     className="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-yellow-400/35 transition"
                   >
                     <div className="w-10 h-10 rounded-lg bg-yellow-400 text-slate-950 flex items-center justify-center shrink-0">
@@ -132,10 +147,29 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-xs font-semibold uppercase text-yellow-400/90">
-                        Phone & WhatsApp
+                        Phone / Call
                       </p>
                       <p className="font-bold text-white mt-0.5">
-                        {BUSINESS_PHONE_DISPLAY}
+                        {CALL_PHONE_DISPLAY}
+                      </p>
+                    </div>
+                  </a>
+
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-yellow-400/35 transition"
+                  >
+                    <div className="w-10 h-10 rounded-lg bg-yellow-400 text-slate-950 flex items-center justify-center shrink-0">
+                      <MessageCircle className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase text-yellow-400/90">
+                        WhatsApp
+                      </p>
+                      <p className="font-bold text-white mt-0.5">
+                        {WHATSAPP_DISPLAY}
                       </p>
                     </div>
                   </a>
@@ -153,6 +187,25 @@ export default function ContactPage() {
                       </p>
                       <p className="font-bold text-white mt-0.5 break-all">
                         {BUSINESS_EMAIL}
+                      </p>
+                    </div>
+                  </a>
+
+                  <a
+                    href={FACEBOOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-yellow-400/35 transition"
+                  >
+                    <div className="w-10 h-10 rounded-lg bg-slate-950 border border-yellow-400/30 text-yellow-400 flex items-center justify-center shrink-0">
+                      <Globe className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase text-yellow-400/90">
+                        Facebook Page
+                      </p>
+                      <p className="font-bold text-white mt-0.5">
+                        Badwal Tour & Travel
                       </p>
                     </div>
                   </a>

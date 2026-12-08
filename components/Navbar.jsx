@@ -3,13 +3,24 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, Mail, Menu, X, MessageCircle, MapPin } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  Menu,
+  X,
+  MessageCircle,
+  MapPin,
+  Globe,
+} from "lucide-react";
 import MagneticButton from "./MagneticButton";
 
-const WHATSAPP_NUMBER = "917018563868";
-const BUSINESS_PHONE = "+917018563868";
-const BUSINESS_PHONE_DISPLAY = "+91 70185 63868";
+const WHATSAPP_NUMBER = "919805493778";
+const WHATSAPP_DISPLAY = "+91 98054 93778";
+const CALL_PHONE = "+917018563868";
+const CALL_PHONE_DISPLAY = "070185 63868";
 const BUSINESS_EMAIL = "parveen92jnr@gmail.com";
+const FACEBOOK_URL =
+  "https://www.facebook.com/p/Badwal-Tour-Travel-100076809162327/";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -39,24 +50,44 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href={`tel:${BUSINESS_PHONE}`}
+              href={`tel:${CALL_PHONE}`}
               className="inline-flex items-center gap-1.5 hover:text-yellow-400 transition"
             >
               <Phone className="w-3.5 h-3.5 text-yellow-400" />
-              <span>{BUSINESS_PHONE_DISPLAY}</span>
+              <span>{CALL_PHONE_DISPLAY}</span>
+            </a>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 hover:text-yellow-400 transition"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-yellow-400" />
+              <span>{WHATSAPP_DISPLAY}</span>
             </a>
             <a
               href={`mailto:${BUSINESS_EMAIL}`}
-              className="hidden sm:inline-flex items-center gap-1.5 hover:text-yellow-400 transition"
+              className="hidden md:inline-flex items-center gap-1.5 hover:text-yellow-400 transition"
             >
               <Mail className="w-3.5 h-3.5 text-yellow-400" />
               <span>{BUSINESS_EMAIL}</span>
             </a>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 text-yellow-400 font-medium">
-            <MapPin className="w-3.5 h-3.5" />
-            <span>24/7 Taxi Service • Joginder Nagar, HP</span>
+          <div className="flex items-center gap-4">
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-slate-300 hover:text-yellow-400 transition"
+            >
+              <Globe className="w-3.5 h-3.5 text-yellow-400" />
+              <span>Facebook</span>
+            </a>
+            <div className="inline-flex items-center gap-1.5 text-yellow-400 font-medium">
+              <MapPin className="w-3.5 h-3.5" />
+              <span>24/7 Taxi Service • Joginder Nagar, HP</span>
+            </div>
           </div>
         </div>
       </div>
@@ -118,11 +149,11 @@ export default function Navbar() {
 
           <MagneticButton strength={0.25}>
             <a
-              href={`tel:${BUSINESS_PHONE}`}
+              href={`tel:${CALL_PHONE}`}
               className="inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-slate-950 px-5 py-2.5 rounded-full text-sm font-semibold transition shadow-md"
             >
               <Phone className="w-4 h-4" />
-              <span>Call {BUSINESS_PHONE_DISPLAY}</span>
+              <span>Call {CALL_PHONE_DISPLAY}</span>
             </a>
           </MagneticButton>
         </div>
@@ -171,7 +202,7 @@ export default function Navbar() {
               <span>WhatsApp</span>
             </a>
             <a
-              href={`tel:${BUSINESS_PHONE}`}
+              href={`tel:${CALL_PHONE}`}
               onClick={() => setOpen(false)}
               className="flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-slate-950 py-3 rounded-xl font-semibold"
             >

@@ -1,13 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, Globe } from "lucide-react";
 import MagneticButton from "./MagneticButton";
 import SpotlightTiltCard from "./SpotlightTiltCard";
 
-const BUSINESS_PHONE = "+917018563868";
-const BUSINESS_PHONE_DISPLAY = "+91 70185 63868";
+const CALL_PHONE = "+917018563868";
+const CALL_PHONE_DISPLAY = "070185 63868";
+const WHATSAPP_NUMBER = "919805493778";
+const WHATSAPP_DISPLAY = "+91 98054 93778";
 const BUSINESS_EMAIL = "parveen92jnr@gmail.com";
+const FACEBOOK_URL =
+  "https://www.facebook.com/p/Badwal-Tour-Travel-100076809162327/";
 
 export default function Footer() {
   const [year, setYear] = useState(2026);
@@ -15,6 +19,10 @@ export default function Footer() {
   useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
+
+  const whatsappFloatingUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    "Hello Badwal Tour & Travel, I would like taxi booking information."
+  )}`;
 
   return (
     <>
@@ -107,11 +115,20 @@ export default function Footer() {
                 Contact Details
               </h4>
               <a
-                href={`tel:${BUSINESS_PHONE}`}
+                href={`tel:${CALL_PHONE}`}
                 className="flex items-center gap-2.5 text-slate-300 hover:text-yellow-400 transition"
               >
                 <Phone className="w-4 h-4 text-yellow-400 shrink-0" />
-                <span>{BUSINESS_PHONE_DISPLAY}</span>
+                <span>Call: {CALL_PHONE_DISPLAY}</span>
+              </a>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 text-slate-300 hover:text-yellow-400 transition"
+              >
+                <MessageCircle className="w-4 h-4 text-yellow-400 shrink-0" />
+                <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
               </a>
               <a
                 href={`mailto:${BUSINESS_EMAIL}`}
@@ -119,6 +136,15 @@ export default function Footer() {
               >
                 <Mail className="w-4 h-4 text-yellow-400 shrink-0" />
                 <span>{BUSINESS_EMAIL}</span>
+              </a>
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 text-slate-300 hover:text-yellow-400 transition"
+              >
+                <Globe className="w-4 h-4 text-yellow-400 shrink-0" />
+                <span>Facebook Page</span>
               </a>
               <p className="flex items-start gap-2.5 text-slate-400">
                 <MapPin className="w-4 h-4 text-yellow-400 shrink-0 mt-0.5" />
@@ -153,7 +179,7 @@ export default function Footer() {
       <div className="fixed bottom-5 right-5 z-50">
         <MagneticButton strength={0.25}>
           <a
-            href="https://wa.me/917018563868?text=Hello%20Badwal%20Tour%20%26%20Travel%2C%20I%20would%20like%20taxi%20booking%20information."
+            href={whatsappFloatingUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
