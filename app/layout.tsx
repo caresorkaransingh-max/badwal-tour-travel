@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const inter = Inter({
+const playfair = Playfair_Display({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -15,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | Badwal Tour & Travel",
   },
   description:
-    "24/7 Taxi Service & Himachal Tour Packages in Joginder Nagar, Barot Valley, Bir Billing, Manali & Dharamshala. Call/WhatsApp +91 70185 63868.",
+    "24/7 Taxi Service & Himachal Tour Packages in Joginder Nagar, Barot Valley, Bir Billing, Manali & Dharamshala. Call 070185 63868 or WhatsApp +91 98054 93778.",
   keywords: [
     "Badwal Tour and Travel",
     "Joginder Nagar taxi service",
@@ -43,10 +52,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body
-        className={`${inter.className} min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-yellow-400 selection:text-slate-950`}
-      >
+    <html
+      lang="en"
+      className={`dark scroll-smooth ${playfair.variable} ${poppins.variable}`}
+    >
+      <body className="font-sans min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-yellow-400 selection:text-slate-950">
         <Navbar />
         <main className="min-h-screen bg-slate-950">{children}</main>
         <Footer />
