@@ -48,7 +48,7 @@ const FLEET_IMAGES = [
   "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=80",
   "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=80",
   "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80",
-  "https://images.unsplash.com/photo-1570125909238-52569a7c84f3?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?auto=format&fit=crop&w=1000&q=80",
 ];
 
 const cabCategories: Record<string, { label: string; factor: number }> = {
@@ -811,6 +811,9 @@ export default function HomePage() {
                       <img
                         src={PACKAGE_IMAGES[idx % PACKAGE_IMAGES.length]}
                         alt={pkg.title}
+                        onError={(e) => {
+                          e.currentTarget.src = PACKAGE_IMAGES[0];
+                        }}
                         className="w-full h-full object-cover hover:scale-105 transition duration-500"
                       />
                     </div>
@@ -911,6 +914,9 @@ export default function HomePage() {
                       <img
                         src={FLEET_IMAGES[idx % FLEET_IMAGES.length]}
                         alt={car.name}
+                        onError={(e) => {
+                          e.currentTarget.src = FLEET_IMAGES[4];
+                        }}
                         className="w-full h-full object-cover hover:scale-105 transition duration-500"
                       />
                     </div>
