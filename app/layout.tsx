@@ -4,6 +4,7 @@ import { Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const SITE_URL = "https://badwal-tour-travel.vercel.app";
 
@@ -108,6 +109,7 @@ export default function RootLayout({
         <Navbar />
         <main className="min-h-screen bg-slate-950">{children}</main>
         <Footer />
+        <ScrollToTop />
       </body>
     </html>
   );
