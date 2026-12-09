@@ -51,6 +51,15 @@ const FLEET_IMAGES = [
   "https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?auto=format&fit=crop&w=1000&q=80",
 ];
 
+const ROUTE_IMAGES = [
+  "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1511919884226-fade39734ada?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1000&q=80",
+];
+
 const cabCategories: Record<string, { label: string; factor: number }> = {
   alto_wagonr: { label: "Alto / WagonR (4+1)", factor: 1 },
   swift_dzire: { label: "Swift / Dzire (4+1)", factor: 1.2 },
@@ -993,26 +1002,39 @@ export default function HomePage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {t.featuredRoutes.map((route, idx) => (
               <SpotlightTiltCard key={idx} className="h-full">
-                <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-md hover:border-yellow-400/40 hover:shadow-lg transition flex flex-col justify-between h-full">
+                <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-md hover:border-yellow-400/40 hover:shadow-lg transition flex flex-col justify-between h-full">
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="inline-block text-xs font-semibold bg-yellow-400/15 text-yellow-300 border border-yellow-400/30 px-3 py-1 rounded-full">
-                        {route.tag}
-                      </span>
-                      <span className="text-xs font-bold text-yellow-400">
-                        {route.startingFrom}
-                      </span>
+                    <div className="h-40 w-full overflow-hidden bg-slate-950">
+                      <img
+                        src={ROUTE_IMAGES[idx % ROUTE_IMAGES.length]}
+                        alt={route.fromTo}
+                        onError={(e) => {
+                          e.currentTarget.src = FLEET_IMAGES[1];
+                        }}
+                        className="w-full h-full object-cover hover:scale-105 transition duration-500"
+                      />
                     </div>
-                    <h3 className="text-lg font-bold text-white flex items-start gap-2">
-                      <MapPin className="w-4 h-4 text-yellow-400 shrink-0 mt-1" />
-                      <span>{route.fromTo}</span>
-                    </h3>
-                    <p className="text-sm text-slate-400 mt-2 leading-relaxed">
-                      {route.note}
-                    </p>
+
+                    <div className="p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span className="inline-block text-xs font-semibold bg-yellow-400/15 text-yellow-300 border border-yellow-400/30 px-3 py-1 rounded-full">
+                          {route.tag}
+                        </span>
+                        <span className="text-xs font-bold text-yellow-400">
+                          {route.startingFrom}
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-bold text-white flex items-start gap-2">
+                        <MapPin className="w-4 h-4 text-yellow-400 shrink-0 mt-1" />
+                        <span>{route.fromTo}</span>
+                      </h3>
+                      <p className="text-sm text-slate-400 mt-2 leading-relaxed">
+                        {route.note}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-slate-800 relative z-20">
+                  <div className="px-6 pb-6 pt-3 border-t border-slate-800 relative z-20">
                     <button
                       type="button"
                       onClick={() => handleRouteQuote(route.fromTo)}
